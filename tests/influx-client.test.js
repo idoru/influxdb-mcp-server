@@ -46,7 +46,7 @@ describe("influxRequest timeouts and limits", () => {
         res.writeHead(500).end("e".repeat(10000));
         return;
       }
-      if (req.url === "/reset") {
+      if (req.url === "/reset" || req.url.startsWith("/reset?")) {
         req.socket.destroy();
         return;
       }
@@ -132,4 +132,28 @@ describe("influxRequest timeouts and limits", () => {
       expect.stringMatching(/^Error in influxRequest GET http:\/\/127\.0\.0\.1:\d+\/reset: /),
     ]);
   });
+
+  test("logs failures without the query string", async () => {
+    await expect(influxRequest("/reset?org=secret-org", {}, 2000)).rejects.toThrow("Could not reach InfluxDB");
+    expect(takeConsoleCalls("error")).toEqual([
+      expect.stringMatching(/^Error in influxRequest GET http:\/\/127\.0\.0\.1:\d+\/reset: /),
+    ]);
+  });
+
+  test("does not log requests unless debug logging is enabled", async () => {
+    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      await influxRequest("/no-content", { method: "POST" }, 200);
+      expect(log).not.toHaveBeenCalled();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  test.each(["@other.example/api/v2/orgs", "api/v2/orgs", ".other.example/", "", undefined])(
+    "refuses endpoint %p, which does not start with a slash",
+    async (endpoint) => {
+      await expect(influxRequest(endpoint, {}, 200)).rejects.toThrow("endpoint must start with '/'");
+    },
+  );
 });

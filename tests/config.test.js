@@ -167,4 +167,24 @@ describe("CLI configuration checks", () => {
     );
     expect(stderr).toContain("the InfluxDB token is sent unencrypted");
   });
+
+  test("warns when read-only mode is combined with the query resource", async () => {
+    const port = randomPort();
+    const { stderr } = await runServer(
+      ["--http", String(port)],
+      { INFLUXDB_TOKEN: "t", INFLUXDB_READ_ONLY: "true", INFLUXDB_ENABLE_QUERY_RESOURCE: "true" },
+      "listening on",
+    );
+    expect(stderr).toContain("[WARN] INFLUXDB_READ_ONLY is set together with INFLUXDB_ENABLE_QUERY_RESOURCE");
+  });
+
+  test("does not warn about the query resource in read-only mode alone", async () => {
+    const port = randomPort();
+    const { stderr } = await runServer(
+      ["--http", String(port)],
+      { INFLUXDB_TOKEN: "t", INFLUXDB_READ_ONLY: "true" },
+      "listening on",
+    );
+    expect(stderr).not.toContain("INFLUXDB_ENABLE_QUERY_RESOURCE");
+  });
 });

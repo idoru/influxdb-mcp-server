@@ -22,7 +22,7 @@
 - `npm start -- --stdio` — explicitly select the stdio transport.
 - `INFLUXDB_TOKEN=your_token node src/index.js` — start the server directly with an InfluxDB token.
 - `npm test` — run the suites that need neither Docker nor InfluxDB.
-- `npm test -- -t "test name"` — run a single test by name (for example, `npm test -- -t "should list organizations"`).
+- `npm test -- -t "test name"` — run a single test by name (for example, `npm test -- -t "refuses to follow redirects"`).
 - `npm test -- tests/<suite>.test.js` — run one suite.
 - `scripts/test-influx.sh` — start a throwaway InfluxDB with Docker Compose (loopback only, random credentials), run the integration suites, and remove it.
 - `npm run test:integration` — run the integration suites against the instance in `INFLUXDB_TEST_URL`, `INFLUXDB_TEST_ADMIN_TOKEN` and `INFLUXDB_TEST_ORG`; they are skipped when these are unset, and fail instead with `REQUIRE_INFLUX_TESTS=1`.
