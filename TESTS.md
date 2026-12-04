@@ -73,7 +73,7 @@ The tests never use the Docker API and never stop, kill or remove anything they 
 
 ```bash
 # Run a single test by name
-npm test -- -t "should list organizations"
+npm test -- -t "refuses to follow redirects"
 
 # Run one suite
 npm test -- tests/http-transport.test.js

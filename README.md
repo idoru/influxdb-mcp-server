@@ -74,7 +74,7 @@ The server requires these environment variables:
 - `INFLUXDB_ORG` (optional): Default organization name for certain operations. When set, `org` becomes optional on the `write-data` and `query-data` tools
 - `INFLUXDB_BUCKET` (optional): Default bucket name. When set, `bucket` becomes optional on the `write-data` tool
 - `INFLUXDB_READ_ONLY` (optional): Set to `true` to register only the `query-data` tool (no `write-data`, `create-bucket` or `create-org`). Flux can still write with `to()`, so pair it with a read-only token
-- `INFLUXDB_ENABLE_QUERY_RESOURCE` (optional): Set to `true` to register the `influxdb://query/...` resource
+- `INFLUXDB_ENABLE_QUERY_RESOURCE` (optional): Set to `true` to register the `influxdb://query/...` resource. The server warns at startup when this is combined with `INFLUXDB_READ_ONLY=true`, because the resource runs arbitrary Flux
 - `INFLUXDB_MAX_RESPONSE_BYTES` (optional): Largest InfluxDB response the server will buffer, in bytes (defaults to 10485760, i.e. 10 MiB). Larger query results fail with an error instead of exhausting memory
 - `DEBUG` (optional): Set to `mcp:*` to log every MCP message to stderr. This includes query text and written data, so leave it off in production
 

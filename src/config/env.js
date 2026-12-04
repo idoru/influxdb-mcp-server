@@ -112,4 +112,11 @@ export function validateEnvironment() {
       `INFLUXDB_URL uses plain http:// to ${hostname}; the InfluxDB token is sent unencrypted. Use https://.`,
     );
   }
+
+  if (READ_ONLY && ENABLE_QUERY_RESOURCE) {
+    console.warn(
+      "INFLUXDB_READ_ONLY is set together with INFLUXDB_ENABLE_QUERY_RESOURCE; the query resource runs " +
+        "arbitrary Flux, which can still write (to()) unless the InfluxDB token is read-only.",
+    );
+  }
 }
