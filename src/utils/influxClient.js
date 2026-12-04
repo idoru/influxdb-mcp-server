@@ -52,8 +52,6 @@ function describeFetchError(error) {
 // arrival of response headers. Response bodies are capped at
 // MAX_RESPONSE_BYTES.
 export async function influxRequest(endpoint, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS) {
-  // INFLUXDB_URL has no trailing slash, so an endpoint without a leading one
-  // could change the host the token is sent to (e.g. "@other.example/")
   if (typeof endpoint !== "string" || !endpoint.startsWith("/")) {
     throw new Error("InfluxDB API endpoint must start with '/'");
   }
@@ -99,7 +97,6 @@ export async function influxRequest(endpoint, options = {}, timeoutMs = DEFAULT_
     });
   } catch (error) {
     clear();
-    // The query string carries user-supplied values (org, bucket); keep it out of the log
     console.error(`Error in influxRequest ${method} ${url.split("?")[0]}:`, error.message);
     throw timedOut ? timeoutError() : describeFetchError(error);
   }
