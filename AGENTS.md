@@ -25,6 +25,7 @@
 - `npm test -- -t "test name"` — run a single test by name (for example, `npm test -- -t "refuses to follow redirects"`).
 - `npm test -- tests/<suite>.test.js` — run one suite.
 - `scripts/test-influx.sh` — start a throwaway InfluxDB with Docker Compose (loopback only, random credentials), run the integration suites, and remove it.
+- `scripts/test-image.sh <image>` — smoke-test a container image built with `docker build -t <image> .`; run it after changing `Dockerfile` or `.dockerignore`.
 - `npm run test:integration` — run the integration suites against the instance in `INFLUXDB_TEST_URL`, `INFLUXDB_TEST_ADMIN_TOKEN` and `INFLUXDB_TEST_ORG`; they are skipped when these are unset, and fail instead with `REQUIRE_INFLUX_TESTS=1`.
 - Set `DEBUG=mcp:*` to enable detailed MCP protocol logging when debugging. This logs full messages, including query text and written data; do not enable it by default.
 

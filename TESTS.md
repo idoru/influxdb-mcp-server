@@ -29,6 +29,10 @@ INFLUXDB_TEST_ADMIN_TOKEN=... \
 INFLUXDB_TEST_ORG=... \
   npm run test:integration
 
+# Smoke test of the container image (needs Docker, curl and jq, but no InfluxDB)
+docker build -t influxdb-mcp-server:test .
+scripts/test-image.sh influxdb-mcp-server:test
+
 # Everything (the integration suites are skipped unless INFLUXDB_TEST_* is set)
 npm run test:all
 ```
@@ -49,6 +53,8 @@ These run with `npm run test:integration` and need InfluxDB:
 
 - `tests/integration.test.js` runs the MCP server over stdio, through the SDK client and with raw JSON-RPC, and checks every tool and resource against the InfluxDB API, which it also exercises directly as a baseline
 - `direct-tests/handlers.test.js` calls each resource and tool handler directly
+
+`scripts/test-image.sh <image>` is separate from the Jest suites. It runs a built image with the hardening flags from the README and checks that it runs as `node`, answers `initialize` over stdio and HTTP, rejects HTTP requests without the bearer token, and refuses to listen without `MCP_AUTH_TOKEN`. It removes only the containers it started. CI runs it on amd64 and arm64 before an image is published.
 
 ## Test Environment
 

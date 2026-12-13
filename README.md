@@ -176,10 +176,20 @@ Clients then send `Authorization: Bearer <MCP_AUTH_TOKEN>` with each request. Se
 
 ### Docker
 
+Images for `linux/amd64` and `linux/arm64` are published to `ghcr.io/idoru/influxdb-mcp-server`:
+
+- `0.5.0`, `0.5` and `latest` (examples) come from version tags such as `v0.5.0`
+- `main` follows the `main` branch
+- `sha-<commit>` identifies the commit an image was built from
+
+Tags can move; pin a digest (`ghcr.io/idoru/influxdb-mcp-server@sha256:...`) to always run the same image.
+
 The image is built from a digest-pinned `node:26-alpine`, runs as the unprivileged `node` user and uses stdio by default. Pass secrets with `--env-file` (or `-e VAR` without a value, which copies it from your environment) rather than `-e VAR=value`, which lands in shell history and process listings:
 
 ```bash
+# Build locally, or use a published image in the commands below
 docker build -t influxdb-mcp-server .
+
 # influxdb.env contains INFLUXDB_TOKEN=... and INFLUXDB_URL=http://host.docker.internal:8086
 docker run --rm -i --read-only --cap-drop=ALL --security-opt=no-new-privileges \
   --env-file influxdb.env influxdb-mcp-server
@@ -311,6 +321,8 @@ scripts/test-influx.sh
 # or, against an instance you started yourself
 INFLUXDB_TEST_URL=http://127.0.0.1:8086 INFLUXDB_TEST_ADMIN_TOKEN=... INFLUXDB_TEST_ORG=... npm run test:integration
 ```
+
+`scripts/test-image.sh <image>` smoke-tests a built container image.
 
 See [TESTS.md](TESTS.md) for details.
 
