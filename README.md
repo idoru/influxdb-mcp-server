@@ -184,6 +184,12 @@ Images for `linux/amd64` and `linux/arm64` are published to `ghcr.io/idoru/influ
 
 Tags can move; pin a digest (`ghcr.io/idoru/influxdb-mcp-server@sha256:...`) to always run the same image.
 
+Each published image has signed build provenance, which shows the commit and workflow run it was built by. Check it with the [GitHub CLI](https://cli.github.com/) before running an image:
+
+```bash
+gh attestation verify oci://ghcr.io/idoru/influxdb-mcp-server:0.5.0 --repo idoru/influxdb-mcp-server
+```
+
 The image is built from a digest-pinned `node:26-alpine`, runs as the unprivileged `node` user and uses stdio by default. Pass secrets with `--env-file` (or `-e VAR` without a value, which copies it from your environment) rather than `-e VAR=value`, which lands in shell history and process listings:
 
 ```bash
