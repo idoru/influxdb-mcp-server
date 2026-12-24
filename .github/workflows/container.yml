@@ -15,7 +15,7 @@ env:
 
 jobs:
   # Each platform is built natively, tested, and then pushed by digest. The
-  # pushed image must have the same image ID as the one tested.
+  # pushed manifest must be the one tested.
   build:
     strategy:
       matrix:
@@ -101,17 +101,16 @@ jobs:
     - name: Check that the pushed image is the tested image
       if: github.event_name == 'push'
       env:
-        TESTED: ${{ steps.build.outputs.imageid }}
-        PUSHED: ${{ steps.push.outputs.imageid }}
-        DIGEST: ${{ steps.push.outputs.digest }}
+        TESTED: ${{ steps.build.outputs.digest }}
+        PUSHED: ${{ steps.push.outputs.digest }}
         ARCH: ${{ matrix.arch }}
       run: |
         if [[ -z "$TESTED" || "$TESTED" != "$PUSHED" ]]; then
-          echo "::error::pushed image ID '${PUSHED}' differs from tested image ID '${TESTED}'"
+          echo "::error::pushed manifest '${PUSHED}' differs from tested manifest '${TESTED}'"
           exit 1
         fi
         mkdir -p "${RUNNER_TEMP}/digests"
-        echo "$DIGEST" > "${RUNNER_TEMP}/digests/${ARCH}"
+        echo "$PUSHED" > "${RUNNER_TEMP}/digests/${ARCH}"
 
     - name: Upload digest
       if: github.event_name == 'push'
